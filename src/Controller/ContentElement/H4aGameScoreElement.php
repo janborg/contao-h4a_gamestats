@@ -18,6 +18,7 @@ use Contao\ContentModel;
 use Contao\CoreBundle\Cache\EntityCacheTags;
 use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController;
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
+use Contao\CoreBundle\Framework\ContaoFramework;
 use Contao\CoreBundle\Routing\ScopeMatcher;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Contao\Date;
@@ -34,12 +35,18 @@ class H4aGameScoreElement extends AbstractContentElementController
         private H4aEventGamestats $h4aEventGamestats,
         private ScopeMatcher $scopeMatcher,
         private EntityCacheTags $entityCacheTags,
+        private ContaoFramework $framework,
     ) {
     }
 
     public function getResponse(FragmentTemplate $template, ContentModel $model, Request $request): Response
     {
-        $event = CalendarEventsModel::findById($model->handballnet_game_id);
+        $event = $this->framework->getAdapter(CalendarEventsModel::class)->findById($model->handballnet_game_id);
+
+        // The referenced event may have been deleted
+        if (!$event instanceof CalendarEventsModel) {
+            return new Response();
+        }
 
         if ($this->scopeMatcher->isBackendRequest($request)) {
             $template = new BackendTemplate('be_wildcard');
