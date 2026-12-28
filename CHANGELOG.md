@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.1](https://github.com/janborg/contao-h4a_gamestats/compare/v4.2.0...v4.2.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* return empty response if the referenced event does not exist ([#96](https://github.com/janborg/contao-h4a_gamestats/issues/96)) ([47a295a](https://github.com/janborg/contao-h4a_gamestats/commit/47a295afd8173eaf32ae8c821de9515e062ebcff))
+
 ## [4.2.0](https://github.com/janborg/contao-h4a_gamestats/compare/v4.1.0...v4.2.0) (2026-08-13)
 
 
